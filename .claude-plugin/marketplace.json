@@ -1,0 +1,12 @@
+{
+  "name": "workshop",
+  "description": "Free add-ons for AI apps: themes, plugins, skills and prompts",
+  "owner": { "name": "autom8ion-ai" },
+  "plugins": [
+    {
+      "name": "snow",
+      "source": "./themes/snow/claude-desktop",
+      "description": "Gentle falling snow behind the conversation"
+    }
+  ]
+}
