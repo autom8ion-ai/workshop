@@ -40,7 +40,7 @@ const buildScene = (): string => {
       circles += `<circle cx="${x}" cy="${y - HEIGHT}" r="${r}" opacity="${opacity}"/>`
     }
 
-    const duration = Math.round(16 + random() * 18)
+    const duration = Math.round(11 + random() * 13)
     const delay = Math.round(random() * duration)
 
     parts.push(
