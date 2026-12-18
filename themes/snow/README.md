@@ -6,7 +6,8 @@ Works with: Claude Desktop
 
 ## What you get
 
-- Small flakes drifting slowly down behind the chat, in the open areas of the window.
+- Snow drifting down behind the chat, in the open areas of the window.
+- A sense of depth: faint dots in the distance, and a few small six-armed flakes up close that fall faster and slowly turn.
 - The app's own background and panels are left exactly as they are.
 - White flakes in dark mode, blue-grey flakes in light mode.
 - With reduced motion turned on, the flakes hold still.
