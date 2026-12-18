@@ -1,7 +1,8 @@
 {
   "name": "snow",
-  "version": "0.1.0",
-  "description": "Gentle falling snow behind the conversation",
+  "version": "0.2.0",
+  "description": "Gentle falling snow behind the conversation, with /snow to turn it on or off",
   "author": { "name": "autom8ion-ai" },
-  "license": "MIT"
+  "license": "MIT",
+  "types": "./types/index.d.ts"
 }

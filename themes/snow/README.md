@@ -10,6 +10,17 @@ Works with: Claude Desktop
 - The app's own background and panels are left exactly as they are.
 - White flakes in dark mode, blue-grey flakes in light mode.
 - With reduced motion turned on, the flakes hold still.
+- A `/snow` command turns it off and on.
+
+## Turn it on and off
+
+```
+/snow        switch between on and off
+/snow off
+/snow on
+```
+
+The choice is remembered, so snow you turned off stays off in later sessions.
 
 ## Install
 
@@ -34,8 +45,6 @@ Answer `y` to add the marketplace, then pick a scope.
 - The snow falls behind the conversation, not over the text, and does not show through solid panels such as the sidebar.
 - Built and tried on the Windows desktop app. Other platforms should work but have not been tried.
 - On a 4K display running at 240 Hz the snow can stutter slightly. On 1440p displays at 120 to 144 Hz it is smooth.
-- To turn it off, uninstall the plugin.
-
 ## Versions
 
 | App | Folder |

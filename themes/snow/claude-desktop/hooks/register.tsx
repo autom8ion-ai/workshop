@@ -1,4 +1,10 @@
+import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
+
+// Whether the snow shows in this session. The choice itself is kept in
+// `$.store`, so it carries over to later sessions.
+const isOn = atom({ plugin: 'snow', key: 'isOn' } as const, true, { shape: 'on-1' })
+const STORE_KEY = 'isOn'
 
 const WIDTH = 1600
 const HEIGHT = 900
@@ -68,11 +74,38 @@ export const register: Register = on => {
       $.ui.log(`snow: not drawn: ${set.reason}`)
     }
 
+    const stored = await $.store.get(STORE_KEY)
+    await update($, isOn, () => stored !== false)
+    await $.command.register({
+      name: 'snow',
+      description: 'Turn the falling snow on or off',
+      argumentHint: '[on|off]',
+    })
+
     return next(e)
   })
 
-  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
+  on('command.run', { command: 'snow' }, async ($, e) => {
+    const arg = e.args.trim().toLowerCase()
+
+    if (arg !== '' && arg !== 'on' && arg !== 'off') {
+      return { text: 'Use /snow to switch, or /snow on and /snow off.', isTextDisplayOnly: true }
+    }
+
+    const wanted = arg === '' ? !(await read($, isOn)) : arg === 'on'
+    await update($, isOn, () => wanted)
+    await $.store.set(STORE_KEY, wanted)
+
+    return { text: wanted ? 'Snow is on.' : 'Snow is off.', isTextDisplayOnly: true }
+  })
+
+  on('ui.render', { component: 'Backdrop' }, async ($, e, next) => {
     if ((e.surface !== 'desktop' && e.surface !== 'mobile') || e.props.scene !== 'snow') {
+      return next(e)
+    }
+
+    // Off: draw nothing, which leaves the app's own background.
+    if (!(await read($, isOn))) {
       return next(e)
     }
 
